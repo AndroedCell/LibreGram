@@ -200,7 +200,6 @@ class Viewer(ModalScreen[None]):
         key = (width, height, self.zoom, self.cx, self.cy)
         if self._last_frame == key:
             return
-        self._last_frame = key
         frame = self.image
         if frac_x < 1 or frac_y < 1:
             dw, dh = (
@@ -216,6 +215,7 @@ class Viewer(ModalScreen[None]):
         )
         await area.remove_children()
         await area.mount(picture)
+        self._last_frame = key
 
     def action_scale(self, direction: int) -> None:
         self.zoom = min(8.0, max(0.25, self.zoom * 1.25**direction))

@@ -41,9 +41,8 @@ def _restriction(rights: types.ChatBannedRights | None, personal: bool) -> str:
         if not personal:
             return "В этой группе запрещены текстовые сообщения"
         if end:
-            return datetime.fromtimestamp(end).strftime(
-                "Отправка запрещена до %d.%m.%Y %H:%M"
-            )
+            date = datetime.fromtimestamp(end).strftime("%d.%m.%Y %H:%M")
+            return f"Отправка запрещена до {date}"
         return "Администратор ограничил отправку сообщений"
     return ""
 
