@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "libregram"
+version = "1.1.0"
+description = "Terminal Telegram client for Linux and Windows"
+authors = [{name = "AndroedCell"}]
+readme = "README.md"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+  "Telethon>=1.46,<2", "textual>=8.2.8,<9", "rich>=15,<16",
+  "platformdirs>=4.3,<5", "portalocker>=4.5,<5", "tomli-w>=1.2,<2",
+  "qrcode>=8.2,<9", "pillow>=12,<14", "textual-image>=0.12,<0.13", "hachoir>=3.3,<4",
+]
+
+[project.scripts]
+libregram = "libregram.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=9", "pytest-asyncio>=1.4","ruff>=0.17","pyinstaller>=6.20,<7"]
+
+[tool.setuptools]
+packages = ["libregram"]
+
+[tool.setuptools.package-data]
+libregram = ["style.tcss"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"

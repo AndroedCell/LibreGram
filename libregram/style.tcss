@@ -1,0 +1,32 @@
+Screen { background: $background; color: $foreground; }
+#title, #state, #tips, #heading { height: 1; padding: 0 1; }
+#title, #heading { background: $primary; color: $text-primary; text-style: bold; }
+#state { background: $surface; color: $foreground; }
+#tips { color: $primary; }
+#tips:hover { background: $surface; }
+#left { width: 30%; min-width: 24; max-width: 45; }
+#right { width: 1fr; }
+OptionList, TextArea { background: $background; border: round $surface-lighten-2; padding: 0; scrollbar-size: 1 1; }
+OptionList:focus, TextArea:focus { border: round $primary; }
+OptionList > .option-list--option-highlighted { background: $surface-lighten-1; color: $foreground; }
+OptionList:focus > .option-list--option-highlighted { background: $primary 30%; color: $foreground; }
+#editor { height: 5; padding: 0 1; background: $surface; }
+.short #editor { height: 3; }
+.short #tips { display: none; }
+.narrow #left { width: 100%; max-width: 100%; min-width: 1; }
+Dialog { align: center middle; background: $background 75%; }
+#box { width: 90%; max-width: 82; height: auto; max-height: 95%; background: $surface; border: round $primary; }
+#box OptionList, #details { height: auto; max-height: 60vh; }
+#details { padding: 0 1; scrollbar-size: 1 1; }
+#box Button { width: 100%; }
+.qr { color: white; background: black; width: auto; }
+#title, #heading { color: auto; }
+#left, #viewport { height: 1fr; }
+#right, #viewport { overflow: hidden; }
+#viewport { layers: text pictures; }
+#history { height: 100%; layer: text; }
+.picture { layer: pictures; position: absolute; overflow: hidden; }
+#suggest { display: none; height: auto; max-height: 4; color: $primary; padding: 0 1; background: $surface; }
+#suggest.active { display: block; }
+.short #suggest { max-height: 2; }
+#left { text-wrap: nowrap; text-overflow: ellipsis; }

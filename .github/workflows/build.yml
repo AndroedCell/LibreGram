@@ -1,0 +1,35 @@
+name: Native binaries
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-22.04, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: x64
+      - run: python -m venv .venv
+      - if: runner.os == 'Linux'
+        run: ./build.sh && ./dist/libregram doctor --json
+      - if: runner.os == 'Windows'
+        run: |
+          .\build.ps1
+          .\dist\libregram.exe doctor --json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LibreGram-${{ runner.os }}-x64
+          path: |
+            dist/libregram*
+            LICENSE
+            README*.md
+            config.example.toml
+          if-no-files-found: error

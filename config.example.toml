@@ -1,0 +1,39 @@
+# Введите ключи через мастер при первом запуске.
+api_id = 0
+api_hash = ""
+account = "default"
+theme = "libregram-dark"
+vim = false
+autoload = true
+quality = 320
+cache_mb = 64
+image_mode = "auto"
+downloads = ""
+
+[keys]
+reply = "r"
+jump = "g"
+view = "v"
+topics = "ctrl+t"
+help = "f1"
+accounts = "f2"
+theme = "f3"
+menu = "f4"
+search = "ctrl+f"
+new = "ctrl+n"
+settings = "ctrl+s"
+quit = "ctrl+q"
+folders = "ctrl+g"
+file = "ctrl+o"
+more = "ctrl+p"
+next = "tab"
+back = "escape"
+submit = "enter"
+newline = "ctrl+j"
+
+[themes.ocean]
+primary = "#64cfc4"
+background = "#07141c"
+surface = "#122831"
+foreground = "#d8eef0"
+dark = true
